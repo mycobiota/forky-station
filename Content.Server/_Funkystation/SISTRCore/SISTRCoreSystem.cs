@@ -19,8 +19,6 @@ namespace Content.Server._Funkystation.SistrCore;
 public sealed partial class SistrCoreSystem : EntitySystem
 {
     [Dependency] private PowerReceiverSystem _power = null!;
-    [Dependency] private RadioSystem _radio = null!;
-    [Dependency] private ChatSystem _chat = null!;
     [Dependency] private IConfigurationManager _cfg = null!;
 
     [Dependency] private EntityQuery<StationDataComponent> _stationDataQuery;
@@ -72,20 +70,5 @@ public sealed partial class SistrCoreSystem : EntitySystem
         }
 
         return canAnnounce;
-    }
-
-    [SubscribeLocalEvent]
-    public void OnAutomaTalkChatMessage(Entity<SistrCoreComponent> ent, ref AutomaTalkChatMessage args)
-    {
-        bool shouldCapitalizeTheWordI = (!CultureInfo.CurrentCulture.IsNeutralCulture && CultureInfo.CurrentCulture.Parent.Name == "en")
-                                        || (CultureInfo.CurrentCulture.IsNeutralCulture && CultureInfo.CurrentCulture.Name == "en");
-
-        var sanitizedMessage = _chat.SanitizeMessageCapital(
-            _chat.SanitizeMessageReplaceWords(args.Message.Trim()));
-
-        if (shouldCapitalizeTheWordI)
-            sanitizedMessage = _chat.SanitizeMessageCapitalizeTheWordI(sanitizedMessage, "i");
-
-        _radio.SendRadioMessage(args.Actor, sanitizedMessage, args.Channel, ent);
     }
 }

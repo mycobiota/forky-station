@@ -20,7 +20,7 @@ public sealed partial class SistrMassScanner : SistrProgramControl
         LineInput.OnTextEntered += args =>
         {
             if (args.Text == ExitCommand)
-                ExitProgram?.Invoke();
+                Exit();
         };
     }
 }

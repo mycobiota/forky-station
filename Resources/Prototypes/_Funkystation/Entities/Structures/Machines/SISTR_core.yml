@@ -4,16 +4,6 @@
   name: SIS/TR v3.20 core
   description: The station's Station Infrastructure Support/Telemetry Regulator core. A basic, non-sapient system that monitors station conditions and reports on them.
   components:
-  - type: SistrCore
-  - type: PAAnnouncer
-  - type: ActiveRadio
-    channels:
-    - Binary
-  - type: ChatRepeatIgnoreSender
-  - type: TelecomExempt
-  - type: Speech
-    speechVerb: Robotic
-    speechBubbleOffset: 0.5
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/sistr.rsi
     layers:
@@ -30,7 +20,6 @@
         powerLight:
           True: { visible: true }
           False: { visible: false }
-  - type: RadarConsole
   - type: ApcPowerReceiver
     powerLoad: 1000
   - type: PointLight
@@ -78,6 +67,16 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  - type: SistrCore
+  - type: PAAnnouncer
+  - type: ActiveRadio
+    channels:
+    - Binary
+  - type: ChatRepeatIgnoreSender
+  - type: TelecomExempt
+  - type: Speech
+    speechVerb: Robotic
+    speechBubbleOffset: 0.5
 
 - type: entity
   id: SistrCoreDestroyed
@@ -131,11 +130,6 @@
   abstract: true
   name: SIS/TR Terminal
   components:
-  - type: SistrTerminal
-    startupMessage: sistr-terminal-start-message
-    programs:
-    - AutomaTalk
-    - SistrMassScanner
   - type: ActivatableUI
     requiresComplex: true
     singleUser: true
@@ -150,3 +144,20 @@
         type: SistrAutomaTalkBoundUserInterface
       enum.RadarConsoleUiKey.Key:
         type: SistrMassScannerBoundUserInterface
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: Keyboard
+      params:
+        volume: -1
+        variation: 0.10
+        pitch: 1.10  # low pitch keyboard sounds feel kinda weird
+    blacklist:
+      tags:
+      - NoConsoleSound
+  - type: SistrTerminal
+    startupMessage: sistr-terminal-start-message
+    programs:
+    - AutomaTalk
+    - SistrMassScanner
+  - type: RadarConsole
+  - type: AutomaTalkReceiver

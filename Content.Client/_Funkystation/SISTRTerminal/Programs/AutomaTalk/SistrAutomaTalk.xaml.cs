@@ -53,9 +53,9 @@ public sealed partial class SistrAutomaTalk : SistrProgramControl
 
     public void UpdateOnMessageReceived(string message)
     {
-        if (ChatLog.EntryCount >= SharedSistrCoreSystem.AutomaTalkHistoryLength)
+        if (ChatLog.EntryCount >= SharedAutomaTalkReceiverSystem.AutomaTalkHistoryLength)
         {
-            while (ChatLog.EntryCount > SharedSistrCoreSystem.AutomaTalkHistoryLength)
+            while (ChatLog.EntryCount > SharedAutomaTalkReceiverSystem.AutomaTalkHistoryLength)
             {
                 ChatLog.RemoveEntry(0);
             }

@@ -1,6 +1,5 @@
 using Content.Shared._Funkystation.SISTR;
-using Content.Shared._Funkystation.SistrCore.Components;
-using Content.Shared.Chat;
+using Content.Shared._Funkystation.SISTR.Components;
 using Content.Shared.Radio;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -15,7 +14,7 @@ public sealed partial class SistrAutomaTalkBoundUserInterface(EntityUid owner, E
 
     private static readonly string StartMessage =
         Loc.GetString("automatalk-start-message",
-            ("capacity", SharedSistrCoreSystem.AutomaTalkHistoryLength));
+            ("capacity", SharedAutomaTalkReceiverSystem.AutomaTalkHistoryLength));
 
     private SistrAutomaTalk? _automaTalk;
 
@@ -50,9 +49,9 @@ public sealed partial class SistrAutomaTalkBoundUserInterface(EntityUid owner, E
 
     private void RefreshChatLog()
     {
-        if (EntMan.TryGetComponent<SistrCoreComponent>(Owner, out var sistrCoreComponent))
+        if (EntMan.TryGetComponent<AutomaTalkReceiverComponent>(Owner, out var automaTalkReceiverComponent))
         {
-            _automaTalk?.RefreshChatLog(sistrCoreComponent.RadioMessages);
+            _automaTalk?.RefreshChatLog(automaTalkReceiverComponent.RadioMessages);
         }
     }
 }

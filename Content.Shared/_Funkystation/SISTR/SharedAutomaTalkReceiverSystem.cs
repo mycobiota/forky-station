@@ -1,17 +1,17 @@
-using Content.Shared._Funkystation.SistrCore.Components;
+using Content.Shared._Funkystation.SISTR.Components;
 using Content.Shared._Funkystation.SISTRTerminal;
 using Content.Shared.Radio;
 
 namespace Content.Shared._Funkystation.SISTR;
 
-public sealed partial class SharedSistrCoreSystem : EntitySystem
+public sealed partial class SharedAutomaTalkReceiverSystem : EntitySystem
 {
     [Dependency] private SharedUserInterfaceSystem _ui = null!;
 
     public const int AutomaTalkHistoryLength = 15;
 
     [SubscribeLocalEvent]
-    private void OnReceiveRadio(Entity<SistrCoreComponent> ent, ref RadioReceiveEvent args)
+    private void OnReceiveRadio(Entity<AutomaTalkReceiverComponent> ent, ref RadioReceiveEvent args)
     {
         var formatted = Loc.GetString("automatalk-wrap-message",
             ("name", Name(args.MessageSource)),
