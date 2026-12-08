@@ -13,7 +13,9 @@ The [Funky Station Developer Documentation](https://docs.funkystation.org/) has 
 ## Contributing
 
 We welcome everyone to contribute to our fork. Please join our Discord for collaborating!
-We recommend you read the contribution guidelines. [Contribution Guidelines](https://docs.spacestation14.com/en/general-development/codebase-info/pull-request-guidelines.html)
+We recommend you read the [Codebase Conventions](https://docs.funkystation.org/contributing/codebase-conventions.html) and [Pull Request Guidelines](https://docs.funkystation.org/contributing/pull-requests.html).
+
+It may also help to read the Space Wizards' [Contribution Guidelines](https://docs.spacestation14.com/en/general-development/codebase-info/pull-request-guidelines.html).
 
 ## Building
 

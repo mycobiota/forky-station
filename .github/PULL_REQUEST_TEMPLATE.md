@@ -1,4 +1,5 @@
-<!-- Guidelines: https://docs.macrocosm.cool/docs/intro -->
+<!-- Macrocosm guidelines: https://docs.macrocosm.cool/ -->
+<!-- Funky developer guidelines: https://docs.funkystation.org/index.html -->
 
 ## About the PR
 <!-- What did you change? -->
@@ -28,7 +29,7 @@ Describe how you tested the pull request, and how someone reviewing this PR can 
 
 ## Requirements
 <!-- Confirm the following by placing an X in the brackets without spaces inside (for example: [X] ): -->
-- [ ] I have read and am following the Macrocosm [Pull Request Conventions](https://docs.macrocosm.cool/Documents/Conventions/pull-requests).
+- [ ] I have read and am following the [Funky Codebase Conventions](https://docs.funkystation.org/contributing/codebase-conventions.html).
 - [ ] I have tested this pull request and written instructions on how to test it
 - [ ] I have added media to this PR or it does not require an in-game showcase.
 - [ ] If I am porting something, I have done my best to respect the appropriate licenses associated with the presented changes.
