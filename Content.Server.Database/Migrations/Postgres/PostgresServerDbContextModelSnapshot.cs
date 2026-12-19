@@ -1515,6 +1515,12 @@ namespace Content.Server.Database.Migrations.Postgres
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BodyText")
+                        .IsRequired()
+                        .HasMaxLength(16384)
+                        .HasColumnType("character varying(16384)")
+                        .HasColumnName("body_text");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -1523,17 +1529,27 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("uuid")
                         .HasColumnName("created_by_id");
 
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasMaxLength(16384)
-                        .HasColumnType("character varying(16384)")
-                        .HasColumnName("message");
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("deleted");
 
-                    b.Property<string>("MessageBrief")
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<Guid?>("DeletedById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("deleted_by_id");
+
+                    b.Property<int>("FormattingType")
+                        .HasColumnType("integer")
+                        .HasColumnName("formatting_type");
+
+                    b.Property<string>("Summary")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("message_brief");
+                        .HasColumnName("summary");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -1544,8 +1560,9 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.HasKey("Id")
                         .HasName("PK_server_news_entries");
 
-                    b.HasIndex("CreatedById")
-                        .HasDatabaseName("IX_server_news_entries_created_by_id");
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("DeletedById");
 
                     b.ToTable("server_news_entries", (string)null);
                 });
@@ -2148,7 +2165,16 @@ namespace Content.Server.Database.Migrations.Postgres
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("FK_server_news_entries_player_created_by_id");
 
+                    b.HasOne("Content.Server.Database.Player", "DeletedBy")
+                        .WithMany("ServerNewsDeleted")
+                        .HasForeignKey("DeletedById")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("FK_server_news_entries_player_deleted_by_id");
+
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("DeletedBy");
                 });
 
             modelBuilder.Entity("PlayerRound", b =>
@@ -2245,6 +2271,8 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Navigation("AdminWatchlistsReceived");
 
                     b.Navigation("JobWhitelists");
+
+                    b.Navigation("ServerNewsDeleted");
 
                     b.Navigation("ServerNewsPublished");
                 });

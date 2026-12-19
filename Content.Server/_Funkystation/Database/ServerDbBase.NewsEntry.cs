@@ -16,11 +16,14 @@ public abstract partial class ServerDbBase
         return newsEntry.Id;
     }
 
-    public virtual async Task DeleteNewsEntry(int newsId)
+    public virtual async Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTimeOffset deletedAt)
     {
         await using var db = await GetDb();
         var entry = await db.DbContext.ServerNews.SingleAsync(n => n.Id == newsId);
-        db.DbContext.ServerNews.Remove(entry);
+
+        entry.Deleted = true;
+        entry.DeletedById = deletedBy;
+        entry.DeletedAt = deletedAt.UtcDateTime;
 
         await db.DbContext.SaveChangesAsync();
     }
@@ -28,7 +31,8 @@ public abstract partial class ServerDbBase
     public virtual async Task<List<ServerNewsRecord>> GetServerNews()
     {
         await using var db = await GetDb();
-        return db.DbContext.ServerNews.Include(n => n.CreatedBy)
+        return db.DbContext.ServerNews.Where(n => !n.Deleted)
+            .Include(n => n.CreatedBy)
             .Select(MakeServerNewsRecord)
             .ToList();
     }

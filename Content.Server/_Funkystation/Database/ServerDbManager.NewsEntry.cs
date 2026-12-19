@@ -20,10 +20,10 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.AddNewsEntry(news));
     }
 
-    public Task DeleteNewsEntry(int newsId)
+    public Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTimeOffset deletedAt)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.DeleteNewsEntry(newsId));
+        return RunDbCommand(() => _db.DeleteNewsEntry(newsId, deletedBy, deletedAt));
     }
 
     public Task<List<ServerNewsRecord>> GetServerNews()

@@ -21,6 +21,13 @@ internal static class ModelNewsEntry
             .HasForeignKey(n => n.CreatedById)
             .HasPrincipalKey(pl => pl.UserId)
             .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<NewsEntry>()
+            .HasOne(n => n.DeletedBy)
+            .WithMany(pl => pl.ServerNewsDeleted)
+            .HasForeignKey(n => n.DeletedById)
+            .HasPrincipalKey(pl => pl.UserId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }
 
@@ -46,6 +53,11 @@ public class NewsEntry
     [ForeignKey("CreatedBy")]
     public Guid? CreatedById { get; set; }
     public Player? CreatedBy { get; set; }
+
+    public bool Deleted { get; set; }
+    [ForeignKey("DeletedBy")] public Guid? DeletedById { get; set; }
+    public Player? DeletedBy { get; set; }
+    public DateTime? DeletedAt { get; set; }
 
 }
 

@@ -73,7 +73,7 @@ public sealed partial class ServerNewsManager : IServerNewsManager, IPostInjectI
             return;
         }
 
-        await _db.DeleteNewsEntry(newsId);
+        await _db.DeleteNewsEntry(newsId, deletedBy.UserId, DateTime.UtcNow);
     }
 
     // todo: get only the most recent no. of entries / a certain range of entries (pages and stuff)

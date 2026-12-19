@@ -1430,6 +1430,12 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("server_news_entries_id");
 
+                    b.Property<string>("BodyText")
+                        .IsRequired()
+                        .HasMaxLength(16384)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("body_text");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT")
                         .HasColumnName("created_at");
@@ -1438,17 +1444,27 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("created_by_id");
 
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasMaxLength(16384)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("message");
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("deleted");
 
-                    b.Property<string>("MessageBrief")
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<Guid?>("DeletedById")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("deleted_by_id");
+
+                    b.Property<int>("FormattingType")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("formatting_type");
+
+                    b.Property<string>("Summary")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("TEXT")
-                        .HasColumnName("message_brief");
+                        .HasColumnName("summary");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -1459,8 +1475,9 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.HasKey("Id")
                         .HasName("PK_server_news_entries");
 
-                    b.HasIndex("CreatedById")
-                        .HasDatabaseName("IX_server_news_entries_created_by_id");
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("DeletedById");
 
                     b.ToTable("server_news_entries", (string)null);
                 });
@@ -2063,7 +2080,16 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("FK_server_news_entries_player_created_by_id");
 
+                    b.HasOne("Content.Server.Database.Player", "DeletedBy")
+                        .WithMany("ServerNewsDeleted")
+                        .HasForeignKey("DeletedById")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("FK_server_news_entries_player_deleted_by_id");
+
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("DeletedBy");
                 });
 
             modelBuilder.Entity("PlayerRound", b =>
@@ -2160,6 +2186,8 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("AdminWatchlistsReceived");
 
                     b.Navigation("JobWhitelists");
+
+                    b.Navigation("ServerNewsDeleted");
 
                     b.Navigation("ServerNewsPublished");
                 });

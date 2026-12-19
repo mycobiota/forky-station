@@ -530,6 +530,7 @@ namespace Content.Server.Database
         public List<Ban> AdminServerBansLastEdited { get; set; } = null!;
         public List<RoleWhitelist> JobWhitelists { get; set; } = null!;
         public List<NewsEntry> ServerNewsPublished { get; set; } = null!; // funky
+        public List<NewsEntry> ServerNewsDeleted { get; set; } = null!; // funky
     }
 
     [Table("whitelist")]
