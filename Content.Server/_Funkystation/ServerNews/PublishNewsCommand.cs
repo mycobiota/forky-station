@@ -54,7 +54,7 @@ public sealed partial class GetNewsCommand : ToolshedCommand
         {
             if (entry.CreatedBy is null)
                 ctx.WriteLine("no author for this entry");
-            ctx.WriteLine($"entry id: {entry.Id}, author: {entry.CreatedBy} brief: {entry.MessageBrief}, datetime: {entry.CreatedAt}");
+            ctx.WriteLine($"entry id: {entry.Id}, author: {entry.CreatedBy} summary: {entry.Summary}, datetime: {entry.CreatedAt}");
         }
     }
 }

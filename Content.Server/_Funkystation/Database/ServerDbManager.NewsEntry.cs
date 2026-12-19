@@ -6,13 +6,13 @@ namespace Content.Server.Database;
 
 public sealed partial class ServerDbManager
 {
-    public Task<int> AddNewsEntry(string message, string messageBrief, Guid createdBy, DateTimeOffset createdAt)
+    public Task<int> AddNewsEntry(string bodyText, string summary, Guid createdBy, DateTimeOffset createdAt)
     {
         DbWriteOpsMetric.Inc();
         var news = new NewsEntry
         {
-            Message = message,
-            MessageBrief = messageBrief,
+            BodyText = bodyText,
+            Summary = summary,
             CreatedById = createdBy,
             CreatedAt = createdAt.UtcDateTime,
         };

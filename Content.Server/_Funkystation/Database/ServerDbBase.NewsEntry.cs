@@ -11,7 +11,7 @@ public abstract partial class ServerDbBase
     public virtual async Task<int> AddNewsEntry(NewsEntry newsEntry)
     {
         await using var db = await GetDb();
-        db.DbContext.NewsEntry.Add(newsEntry);
+        db.DbContext.ServerNews.Add(newsEntry);
         await db.DbContext.SaveChangesAsync();
         return newsEntry.Id;
     }
@@ -19,8 +19,8 @@ public abstract partial class ServerDbBase
     public virtual async Task DeleteNewsEntry(int newsId)
     {
         await using var db = await GetDb();
-        var entry = await db.DbContext.NewsEntry.SingleAsync(n => n.Id == newsId);
-        db.DbContext.NewsEntry.Remove(entry);
+        var entry = await db.DbContext.ServerNews.SingleAsync(n => n.Id == newsId);
+        db.DbContext.ServerNews.Remove(entry);
 
         await db.DbContext.SaveChangesAsync();
     }
@@ -28,7 +28,7 @@ public abstract partial class ServerDbBase
     public virtual async Task<List<ServerNewsRecord>> GetServerNews()
     {
         await using var db = await GetDb();
-        return db.DbContext.NewsEntry.Include(n => n.CreatedBy)
+        return db.DbContext.ServerNews.Include(n => n.CreatedBy)
             .Select(MakeServerNewsRecord)
             .ToList();
     }
@@ -38,8 +38,8 @@ public abstract partial class ServerDbBase
         return new ServerNewsRecord(
             Id: newsEntry.Id,
             CreatedBy: MakePlayerRecord(newsEntry.CreatedBy),
-            Message: newsEntry.Message,
-            MessageBrief: newsEntry.MessageBrief,
+            BodyText: newsEntry.BodyText,
+            Summary: newsEntry.Summary,
             CreatedAt: newsEntry.CreatedAt
         );
     }

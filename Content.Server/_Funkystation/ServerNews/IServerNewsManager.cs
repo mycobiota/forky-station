@@ -27,6 +27,6 @@ public interface IServerNewsManager
 public record ServerNewsRecord(
     int Id,
     PlayerRecord? CreatedBy,
-    string Message,
-    string MessageBrief,
+    string BodyText,
+    string Summary,
     DateTime CreatedAt);

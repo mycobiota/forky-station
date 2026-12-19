@@ -8,6 +8,7 @@ namespace Content.Server.Database._Funkystation;
 internal static class ModelNewsEntry
 {
     // arbitrary number for now but we will need to decide on a max length i think
+    // todo: can we use CVars for this?? maybe a max in the DB that can be configured up to? idk
     internal const int MaxNewsEntryLength = 16384;
     internal const int EntryBriefLength = 100;
     internal const int MaxTitleLength = 60;
@@ -33,10 +34,12 @@ public class NewsEntry
     public string Title { get; set; } = string.Empty;
 
     [Required, MaxLength(ModelNewsEntry.MaxNewsEntryLength)]
-    public string Message { get; set; } = string.Empty;
+    public string BodyText { get; set; } = string.Empty;
 
     [Required, MaxLength(ModelNewsEntry.EntryBriefLength)]
-    public string MessageBrief { get; set; } = string.Empty;
+    public string Summary { get; set; } = string.Empty;
+
+    public NewsFormattingType FormattingType { get; set; } = NewsFormattingType.RobustMarkup;
 
     [Required] public DateTime CreatedAt { get; set; }
 
@@ -44,4 +47,10 @@ public class NewsEntry
     public Guid? CreatedById { get; set; }
     public Player? CreatedBy { get; set; }
 
+}
+
+public enum NewsFormattingType
+{
+    RobustMarkup,
+    //todo: Markdown
 }

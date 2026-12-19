@@ -54,7 +54,7 @@ namespace Content.Server.Database
         public DbSet<CustomVoteLogOption> CustomVoteLogOption { get; set; } = null!;
 
         // funky station
-        public DbSet<NewsEntry> NewsEntry { get; set; } = null!;
+        public DbSet<NewsEntry> ServerNews { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
