@@ -27,36 +27,42 @@ public sealed partial class AnnouncersHaveMonoSoundsTest : GameTest
 
         var announcerProto = CProtoMan.Index<AnnouncerPrototype>(protoKey);
 
-        foreach (var (key, monoSoundSpecifier) in announcerProto.Sounds)
+        using (Assert.EnterMultipleScope())
         {
-            Assert.That(monoSoundSpecifier.MonoSound, Is.Not.Null, $"The announcer {announcerProto.ID} has a sound which lacks a mono variant. Sound: {key.Id}");
-
-            switch (monoSoundSpecifier.MonoSound)
+            foreach (var (key, monoSoundSpecifier) in announcerProto.Sounds)
             {
-                // in this case, only one sound is specified
-                case SoundPathSpecifier pathSpecifier:
-                {
-                    var filename = _audioSys.GetAudioPath(_audioSys.ResolveSound(pathSpecifier));
-                    var audio = _resCache.GetResource<AudioResource>(filename);
+                Assert.That(monoSoundSpecifier.MonoSound, Is.Not.Null,
+                    $"The announcer {announcerProto.ID} has a sound which lacks a mono variant. Sound: {key.Id}");
 
-                    Assert.That(audio.AudioStream.ChannelCount, Is.EqualTo(1),
-                        $"The announcer {announcerProto.ID} has a mono announcement sound which isn't actually mono. Sound: {key.Id}, Path: {filename}");
-                    break;
-                }
-                // in this case, a sound collection is specified, so we need to check all of them
-                case SoundCollectionSpecifier collectionSpecifier:
+                switch (monoSoundSpecifier.MonoSound)
                 {
-                    var soundCollection = CProtoMan.Index<SoundCollectionPrototype>(collectionSpecifier.Collection!);
-                    foreach (var respath in soundCollection.PickFiles)
+                    // in this case, only one sound is specified
+                    case SoundPathSpecifier pathSpecifier:
                     {
-                        var audio = _resCache.GetResource<AudioResource>(respath);
-                        Assert.That(audio.AudioStream.ChannelCount, Is.EqualTo(1),
-                            $"The announcer {announcerProto.ID} has a mono announcement sound which isn't actually mono in the SoundCollection {collectionSpecifier.Collection}. Sound: {key.Id}, Path: {respath.CanonPath}");
-                    }
-                    break;
-                }
-            }
+                        var filename = _audioSys.GetAudioPath(_audioSys.ResolveSound(pathSpecifier));
+                        var audio = _resCache.GetResource<AudioResource>(filename);
 
+                        Assert.That(audio.AudioStream.ChannelCount, Is.EqualTo(1),
+                            $"The announcer {announcerProto.ID} has a mono announcement sound which isn't actually mono. Sound: {key.Id}, Path: {filename}");
+                        break;
+                    }
+                    // in this case, a sound collection is specified, so we need to check all of them
+                    case SoundCollectionSpecifier collectionSpecifier:
+                    {
+                        var soundCollection =
+                            CProtoMan.Index<SoundCollectionPrototype>(collectionSpecifier.Collection!);
+                        foreach (var respath in soundCollection.PickFiles)
+                        {
+                            var audio = _resCache.GetResource<AudioResource>(respath);
+                            Assert.That(audio.AudioStream.ChannelCount, Is.EqualTo(1),
+                                $"The announcer {announcerProto.ID} has a mono announcement sound which isn't actually mono in the SoundCollection {collectionSpecifier.Collection}. Sound: {key.Id}, Path: {respath.CanonPath}");
+                        }
+
+                        break;
+                    }
+                }
+
+            }
         }
     }
 }
