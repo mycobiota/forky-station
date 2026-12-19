@@ -8,12 +8,41 @@ namespace Content.Server.Database;
 
 public abstract partial class ServerDbBase
 {
-    public virtual async Task<int> AddNewsEntry(NewsEntry newsEntry)
+    public virtual async Task<int> AddNewsEntry(string title, string summary, string body, Guid createdBy, DateTimeOffset createdAt)
     {
         await using var db = await GetDb();
-        db.DbContext.ServerNews.Add(newsEntry);
+        var news = new NewsEntry
+        {
+            Title = title,
+            Summary = summary,
+            BodyText = body,
+            CreatedById = createdBy,
+            CreatedAt = createdAt.UtcDateTime,
+        };
+
+        db.DbContext.ServerNews.Add(news);
         await db.DbContext.SaveChangesAsync();
-        return newsEntry.Id;
+        return news.Id;
+    }
+
+    public virtual async Task EditNewsEntry(int newsId,
+        string title,
+        string summary,
+        string body,
+        Guid editedBy,
+        DateTimeOffset editedAt)
+    {
+        await using var db = await GetDb();
+        var entry = await db.DbContext.ServerNews.SingleAsync(n => n.Id == newsId);
+
+        entry.Title = title;
+        entry.Summary = summary;
+        entry.BodyText = body;
+        entry.HasBeenEdited = true;
+        entry.LastEditedById = editedBy;
+        entry.LastEditedAt = editedAt.UtcDateTime;
+
+        await db.DbContext.SaveChangesAsync();
     }
 
     public virtual async Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTimeOffset deletedAt)
@@ -41,10 +70,14 @@ public abstract partial class ServerDbBase
     {
         return new ServerNewsRecord(
             Id: newsEntry.Id,
-            CreatedBy: MakePlayerRecord(newsEntry.CreatedBy),
+            AuthorUsername: newsEntry.CreatedBy?.LastSeenUserName ?? "Unknown author",
+            Title: newsEntry.Title,
             BodyText: newsEntry.BodyText,
             Summary: newsEntry.Summary,
-            CreatedAt: newsEntry.CreatedAt
+            CreatedAt: newsEntry.CreatedAt,
+            HasBeenEdited: newsEntry.HasBeenEdited,
+            LastEditedBy: newsEntry.LastEditedBy?.LastSeenUserName,
+            LastEditedAt: newsEntry.LastEditedAt
         );
     }
 }

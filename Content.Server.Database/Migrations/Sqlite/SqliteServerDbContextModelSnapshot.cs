@@ -1460,6 +1460,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("formatting_type");
 
+                    b.Property<bool>("HasBeenEdited")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("has_been_edited");
+
+                    b.Property<DateTime?>("LastEditedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("last_edited_at");
+
+                    b.Property<Guid?>("LastEditedById")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("last_edited_by_id");
+
                     b.Property<string>("Summary")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -1478,6 +1490,8 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.HasIndex("CreatedById");
 
                     b.HasIndex("DeletedById");
+
+                    b.HasIndex("LastEditedById");
 
                     b.ToTable("server_news_entries", (string)null);
                 });
@@ -2087,9 +2101,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("FK_server_news_entries_player_deleted_by_id");
 
+                    b.HasOne("Content.Server.Database.Player", "LastEditedBy")
+                        .WithMany("ServerNewsEdited")
+                        .HasForeignKey("LastEditedById")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("FK_server_news_entries_player_last_edited_by_id");
+
                     b.Navigation("CreatedBy");
 
                     b.Navigation("DeletedBy");
+
+                    b.Navigation("LastEditedBy");
                 });
 
             modelBuilder.Entity("PlayerRound", b =>
@@ -2188,6 +2211,8 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("JobWhitelists");
 
                     b.Navigation("ServerNewsDeleted");
+
+                    b.Navigation("ServerNewsEdited");
 
                     b.Navigation("ServerNewsPublished");
                 });

@@ -531,6 +531,7 @@ namespace Content.Server.Database
         public List<RoleWhitelist> JobWhitelists { get; set; } = null!;
         public List<NewsEntry> ServerNewsPublished { get; set; } = null!; // funky
         public List<NewsEntry> ServerNewsDeleted { get; set; } = null!; // funky
+        public List<NewsEntry> ServerNewsEdited { get; set; } = null!; // funky
     }
 
     [Table("whitelist")]

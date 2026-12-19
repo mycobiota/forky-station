@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Notes;
@@ -46,7 +47,7 @@ public sealed partial class ServerNewsManager : IServerNewsManager, IPostInjectI
         throw new NotImplementedException();
     }
 
-    public async Task<int?> PublishServerNews(ICommonSession author, string message)
+    public async Task<int?> PublishServerNews(ICommonSession author, string title, string? summary, string body)
     {
         if (!CanPublish(author))
         {
@@ -54,15 +55,25 @@ public sealed partial class ServerNewsManager : IServerNewsManager, IPostInjectI
             return null;
         }
 
-        var messageBrief = message.Length > 100 ? message[..100] : message;
-        var newsId = await _db.AddNewsEntry(message, messageBrief, author.UserId, DateTime.UtcNow);
+        summary ??= TrimTextToSummaryLength(body);
+
+        var newsId = await _db.AddNewsEntry(title, summary, body, author.UserId, DateTime.UtcNow);
         NewsPublished?.Invoke(newsId);
         return newsId;
     }
 
-    public Task EditServerNews(int newsId, ICommonSession editedBy, string message)
+    public async Task EditServerNews(int newsId, ICommonSession editedBy, string title, string? summary, string body)
     {
-        throw new NotImplementedException();
+        if (!CanPublish(editedBy))
+        {
+            _sawmill.Warning($"Author {editedBy.Name} tried to edit server news without the required permission to.");
+            return;
+        }
+
+        summary ??= TrimTextToSummaryLength(body);
+
+        await _db.EditNewsEntry(newsId, title, summary, body, editedBy.UserId, DateTime.UtcNow);
+        NewsEdited?.Invoke();
     }
 
     public async Task DeleteServerNews(int newsId, ICommonSession deletedBy)
@@ -74,6 +85,7 @@ public sealed partial class ServerNewsManager : IServerNewsManager, IPostInjectI
         }
 
         await _db.DeleteNewsEntry(newsId, deletedBy.UserId, DateTime.UtcNow);
+        NewsDeleted?.Invoke();
     }
 
     // todo: get only the most recent no. of entries / a certain range of entries (pages and stuff)
@@ -85,5 +97,10 @@ public sealed partial class ServerNewsManager : IServerNewsManager, IPostInjectI
     public void PostInject()
     {
         _sawmill = _logManager.GetSawmill(SawmillId);
+    }
+
+    private string TrimTextToSummaryLength(string text)
+    {
+        return text.Length > 100 ? text[..97] + "..." : text;
     }
 }

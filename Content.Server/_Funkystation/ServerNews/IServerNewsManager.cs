@@ -17,16 +17,20 @@ public interface IServerNewsManager
 
     Task OpenViewerEui(ICommonSession player);
     Task OpenEditorEui(ICommonSession admin);
-    Task<int?> PublishServerNews(ICommonSession author, string message);
+    Task<int?> PublishServerNews(ICommonSession author, string title, string? summary, string body);
     Task DeleteServerNews(int newsId, ICommonSession deletedBy);
-    Task EditServerNews(int newsId, ICommonSession editedBy, string message);
+    Task EditServerNews(int newsId, ICommonSession editedBy, string title, string? summary, string body);
 
     Task<List<ServerNewsRecord>> GetServerNews();
 }
 // todo: we need a lot more information about the server news entry (author, deletion, editors, etc)
 public record ServerNewsRecord(
     int Id,
-    PlayerRecord? CreatedBy,
+    string AuthorUsername,
+    string Title,
     string BodyText,
     string Summary,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    bool HasBeenEdited,
+    string? LastEditedBy,
+    DateTime? LastEditedAt);
