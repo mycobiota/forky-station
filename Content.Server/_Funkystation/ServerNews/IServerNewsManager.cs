@@ -15,8 +15,8 @@ public interface IServerNewsManager
 
     bool CanPublish(ICommonSession? admin);
 
-    Task OpenViewerEui(ICommonSession player);
-    Task OpenEditorEui(ICommonSession admin);
+    void OpenViewerEui(ICommonSession player);
+    void OpenEditorEui(ICommonSession admin);
     Task<int?> PublishServerNews(ICommonSession author, string title, string? summary, string body);
     Task DeleteServerNews(int newsId, ICommonSession deletedBy);
     Task EditServerNews(int newsId, ICommonSession editedBy, string title, string? summary, string body);

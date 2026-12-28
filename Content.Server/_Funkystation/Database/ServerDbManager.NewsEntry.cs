@@ -6,7 +6,7 @@ namespace Content.Server.Database;
 
 public sealed partial class ServerDbManager
 {
-    public Task<int> AddNewsEntry(string title, string summary, string body, Guid createdBy, DateTimeOffset createdAt)
+    public Task<int> AddNewsEntry(string title, string summary, string body, Guid createdBy, DateTime createdAt)
     {
         DbWriteOpsMetric.Inc();
 
@@ -18,14 +18,14 @@ public sealed partial class ServerDbManager
         string summary,
         string body,
         Guid editedBy,
-        DateTimeOffset editedAt)
+        DateTime editedAt)
     {
         DbWriteOpsMetric.Inc();
 
         return RunDbCommand(() => _db.EditNewsEntry(newsId, title, summary, body, editedBy, editedAt));
     }
 
-    public Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTimeOffset deletedAt)
+    public Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTime deletedAt)
     {
         DbWriteOpsMetric.Inc();
         return RunDbCommand(() => _db.DeleteNewsEntry(newsId, deletedBy, deletedAt));

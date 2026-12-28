@@ -2,11 +2,11 @@
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     Title="{Loc 'news-write-ui-default-title'}"
-    MinSize="600 400"
-    SetSize="600 400"> <!-- todo: locstrings -->
-    <BoxContainer Name="NewsList">
-
-    </BoxContainer>
+    MinSize="800 600"
+    SetSize="800 600"> <!-- todo: locstrings -->
+    <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Name="NewsList" RectClipContent="True"/>
+    </ScrollContainer>
 
 
 </controls:FancyWindow>

@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Server._Funkystation.ServerNews.Eui;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Notes;
 using Content.Server.Chat.Managers;
@@ -37,12 +38,12 @@ public sealed partial class ServerNewsManager : IServerNewsManager, IPostInjectI
         return admin != null && _admins.HasAdminFlag(admin, AdminFlags.ServerNews);
     }
 
-    public Task OpenViewerEui(ICommonSession player)
+    public void OpenViewerEui(ICommonSession player)
     {
-        throw new NotImplementedException();
+        _euis.OpenEui(new ServerNewsViewerEui(this), player);
     }
 
-    public Task OpenEditorEui(ICommonSession admin)
+    public void OpenEditorEui(ICommonSession admin)
     {
         throw new NotImplementedException();
     }

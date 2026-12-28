@@ -1,5 +1,7 @@
 using System.Linq;
+using Content.Server._Funkystation.ServerNews.Eui;
 using Content.Server.Administration;
+using Content.Server.EUI;
 using Content.Shared.Administration;
 using Robust.Shared.Toolshed;
 
@@ -89,5 +91,20 @@ public sealed partial class GetNewsCommand : ToolshedCommand
         {
             ctx.WriteLine($"{entry}");
         }
+    }
+}
+
+[ToolshedCommand(Name = "view_news"), AnyCommand]
+public sealed partial class ViewNewsCommand : ToolshedCommand
+{
+    [Dependency] private IServerNewsManager _serverNewsManager = null!;
+
+    [CommandImplementation]
+    public void ViewNews(IInvocationContext ctx)
+    {
+        if (ctx.Session is null)
+            return;
+
+        _serverNewsManager.OpenViewerEui(ctx.Session);
     }
 }

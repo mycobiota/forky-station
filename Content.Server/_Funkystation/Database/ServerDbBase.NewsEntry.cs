@@ -8,7 +8,7 @@ namespace Content.Server.Database;
 
 public abstract partial class ServerDbBase
 {
-    public virtual async Task<int> AddNewsEntry(string title, string summary, string body, Guid createdBy, DateTimeOffset createdAt)
+    public virtual async Task<int> AddNewsEntry(string title, string summary, string body, Guid createdBy, DateTime createdAt)
     {
         await using var db = await GetDb();
         var news = new NewsEntry
@@ -17,7 +17,7 @@ public abstract partial class ServerDbBase
             Summary = summary,
             BodyText = body,
             CreatedById = createdBy,
-            CreatedAt = createdAt.UtcDateTime,
+            CreatedAt = createdAt,
         };
 
         db.DbContext.ServerNews.Add(news);
@@ -30,7 +30,7 @@ public abstract partial class ServerDbBase
         string summary,
         string body,
         Guid editedBy,
-        DateTimeOffset editedAt)
+        DateTime editedAt)
     {
         await using var db = await GetDb();
         var entry = await db.DbContext.ServerNews.SingleAsync(n => n.Id == newsId);
@@ -40,19 +40,19 @@ public abstract partial class ServerDbBase
         entry.BodyText = body;
         entry.HasBeenEdited = true;
         entry.LastEditedById = editedBy;
-        entry.LastEditedAt = editedAt.UtcDateTime;
+        entry.LastEditedAt = editedAt;
 
         await db.DbContext.SaveChangesAsync();
     }
 
-    public virtual async Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTimeOffset deletedAt)
+    public virtual async Task DeleteNewsEntry(int newsId, Guid deletedBy, DateTime deletedAt)
     {
         await using var db = await GetDb();
         var entry = await db.DbContext.ServerNews.SingleAsync(n => n.Id == newsId);
 
         entry.Deleted = true;
         entry.DeletedById = deletedBy;
-        entry.DeletedAt = deletedAt.UtcDateTime;
+        entry.DeletedAt = deletedAt;
 
         await db.DbContext.SaveChangesAsync();
     }
@@ -66,7 +66,7 @@ public abstract partial class ServerDbBase
             .ToList();
     }
 
-    private ServerNewsRecord MakeServerNewsRecord(NewsEntry newsEntry)
+    private static ServerNewsRecord MakeServerNewsRecord(NewsEntry newsEntry)
     {
         return new ServerNewsRecord(
             Id: newsEntry.Id,
