@@ -15,6 +15,6 @@ public sealed partial class ServerNewsViewerEui(IServerNewsManager serverNewsMan
             return;
         var news = await serverNewsManager.GetServerNews();
         SendMessage(new ServerNewsViewerReturnNewsMessage(
-            news.Select(n => new NewsSummary(n.Title, n.Summary, n.CreatedAt)).ToList()));
+            news.Select(n => new NewsSummary(n.Id, n.Title, n.Summary, n.CreatedAt)).ToList()));
     }
 }

@@ -1,12 +1,15 @@
 <news:ServerNewsListItem xmlns="https://spacestation14.io"
                    xmlns:news="clr-namespace:Content.Client._Funkystation.ServerNews.Eui"
-                   Orientation="Vertical"
-                   Margin="20"
-                   HorizontalExpand="True"
-                   DefaultCursorShape="Hand">
-    <BoxContainer Orientation="Horizontal">
-        <Label Name="Title"/>
-        <Label Name="PublishDateTime"/>
+                   Margin="0 5"
+                   HorizontalExpand="True">
+    <BoxContainer HorizontalExpand="True">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <Label Name="Title" StyleIdentifier="NewsListTitle"/>
+                <Control HorizontalExpand="True"/>
+                <Label Name="PublishDateTime" StyleIdentifier="NewsListDate" StyleClasses="LabelSubText" VerticalAlignment="Top"/>
+            </BoxContainer>
+            <Label Name="Summary" StyleIdentifier="NewsListSummary"/>
+        </BoxContainer>
     </BoxContainer>
-    <Label Name="Summary"/>
 </news:ServerNewsListItem>

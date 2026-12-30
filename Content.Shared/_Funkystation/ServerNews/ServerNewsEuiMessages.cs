@@ -5,6 +5,7 @@ namespace Content.Shared._Funkystation.ServerNews;
 
 [Serializable, NetSerializable]
 public record struct NewsSummary(
+    int Id,
     string Title,
     string Summary,
     DateTime DatePublished);
